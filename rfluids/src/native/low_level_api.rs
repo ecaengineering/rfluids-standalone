@@ -659,6 +659,33 @@ impl AbstractState {
         Ok(value)
     }
 
+    /// Fugacity coefficient **\[dimensionless\]** of component `index` (in mixture order) at the
+    /// current state.
+    ///
+    /// # Errors
+    ///
+    /// Returns a [`CoolPropError`] if `CoolProp` can't evaluate it (e.g. no state set yet) or the
+    /// result isn't finite.
+    pub fn fugacity_coefficient(&self, index: usize) -> Result<f64> {
+        let mut err_buffer = ErrorBuffer::default();
+        let (err_code, err_message, err_buffer_capacity) = err_buffer.as_mut_parts();
+        let index_c_long = c_long::try_from(index).expect("index must fit into `c_long`");
+        let value = self.with_coolprop(|coolprop| unsafe {
+            coolprop.AbstractState_get_fugacity_coefficient(
+                self.handle,
+                index_c_long,
+                err_code,
+                err_message,
+                err_buffer_capacity,
+            )
+        });
+        err_buffer.into_result()?;
+        if !value.is_finite() {
+            return Err(CoolPropError::NonFiniteFugacityCoefficient { index });
+        }
+        Ok(value)
+    }
+
     /// Specify the phase state for all further calculations.
     ///
     /// # Arguments

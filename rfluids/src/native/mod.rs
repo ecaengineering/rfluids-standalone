@@ -40,6 +40,13 @@ pub enum CoolPropError {
         key: u8,
     },
 
+    /// Non-finite fugacity coefficient returned by `CoolProp` without an error message.
+    #[error("CoolProp returned a non-finite fugacity coefficient for component {index}")]
+    NonFiniteFugacityCoefficient {
+        /// Requested component index.
+        index: usize,
+    },
+
     /// Input string cannot be represented as a C string because it contains an interior NUL byte.
     #[error("input `{arg}` contains an interior NUL byte at byte position {pos}")]
     InteriorNul {
