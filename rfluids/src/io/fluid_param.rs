@@ -23,8 +23,8 @@ use super::try_from;
 /// ```
 /// use rfluids::prelude::*;
 ///
-/// assert_eq!(u8::from(FluidParam::SMass), 42);
-/// assert_eq!(FluidParam::try_from(42), Ok(FluidParam::SMass));
+/// assert_eq!(u8::from(FluidParam::SMass), 43);
+/// assert_eq!(FluidParam::try_from(43), Ok(FluidParam::SMass));
 /// ```
 ///
 /// Conversion between [`f64`]:
@@ -32,7 +32,7 @@ use super::try_from;
 /// ```
 /// use rfluids::prelude::*;
 ///
-/// assert_eq!(FluidParam::try_from(42.0), Ok(FluidParam::SMass));
+/// assert_eq!(FluidParam::try_from(43.0), Ok(FluidParam::SMass));
 /// ```
 ///
 /// Conversion between [`FluidInputPair`](crate::io::FluidInputPair):
@@ -67,239 +67,239 @@ use super::try_from;
 pub enum FluidParam {
     /// Temperature **\[K\]**.
     #[strum(to_string = "T")]
-    T = 19,
+    T = 20,
 
     /// Pressure **\[Pa\]**.
     #[strum(to_string = "P")]
-    P = 20,
+    P = 21,
 
     /// Mole-based vapor quality **\[dimensionless, from 0 to 1\]**.
     #[strum(to_string = "Q")]
-    Q = 21,
+    Q = 22,
 
     /// Mass-based vapor quality **\[dimensionless, from 0 to 1\]**.
     #[strum(to_string = "Qmass")]
-    QMass = 22,
+    QMass = 23,
 
     /// Reciprocal reduced temperature = [`TCritical`](FluidTrivialParam::TCritical)
     /// [`T`](FluidParam::T) **\[dimensionless\]**.
     #[strum(to_string = "Tau")]
-    Tau = 23,
+    Tau = 24,
 
     /// Reduced density = [`DMass`](FluidParam::DMass)/
     /// [`DMassCritical`](FluidTrivialParam::DMassCritical) **\[dimensionless\]**.
     #[strum(to_string = "Delta")]
-    Delta = 24,
+    Delta = 25,
 
     /// Molar density **\[mol/m³\]**.
     #[strum(to_string = "Dmolar")]
-    DMolar = 25,
+    DMolar = 26,
 
     /// Molar specific enthalpy **\[J/mol\]**.
     #[strum(to_string = "Hmolar")]
-    HMolar = 26,
+    HMolar = 27,
 
     /// Molar specific entropy **\[J/mol/K\]**.
     #[strum(to_string = "Smolar")]
-    SMolar = 27,
+    SMolar = 28,
 
     /// Molar specific heat at constant pressure **\[J/mol/K\]**.
     #[strum(to_string = "Cpmolar")]
-    CpMolar = 28,
+    CpMolar = 29,
 
     /// Ideal gas molar specific heat at constant pressure **\[J/mol/K\]**.
     #[strum(to_string = "Cp0molar")]
-    Cp0Molar = 29,
+    Cp0Molar = 30,
 
     /// Molar specific heat at constant volume **\[J/mol/K\]**.
     #[strum(to_string = "Cvmolar")]
-    CvMolar = 30,
+    CvMolar = 31,
 
     /// Molar specific internal energy **\[J/mol\]**.
     #[strum(to_string = "Umolar")]
-    UMolar = 31,
+    UMolar = 32,
 
     /// Molar specific Gibbs energy **\[J/mol\]**.
     #[strum(to_string = "Gmolar")]
-    GMolar = 32,
+    GMolar = 33,
 
     /// Molar specific Helmholtz energy **\[J/mol\]**.
     #[strum(to_string = "Helmholtzmolar")]
-    HelmholtzMolar = 33,
+    HelmholtzMolar = 34,
 
     /// Residual molar specific enthalpy **\[J/mol\]**.
     #[strum(to_string = "Hmolar_residual")]
-    HMolarResidual = 34,
+    HMolarResidual = 35,
 
     /// Residual molar specific entropy **\[J/mol/K\]**.
     #[strum(to_string = "Smolar_residual")]
-    SMolarResidual = 35,
+    SMolarResidual = 36,
 
     /// Residual molar specific Gibbs energy **\[J/mol\]**.
     #[strum(to_string = "Gmolar_residual")]
-    GMolarResidual = 36,
+    GMolarResidual = 37,
 
     /// Ideal gas molar specific enthalpy **\[J/mol\]**.
     #[strum(to_string = "Hmolar_idealgas")]
-    HMolarIdealGas = 37,
+    HMolarIdealGas = 38,
 
     /// Ideal gas molar specific entropy **\[J/mol/K\]**.
     #[strum(to_string = "Smolar_idealgas")]
-    SMolarIdealGas = 38,
+    SMolarIdealGas = 39,
 
     /// Ideal gas molar specific internal energy **\[J/mol\]**.
     #[strum(to_string = "Umolar_idealgas")]
-    UMolarIdealGas = 39,
+    UMolarIdealGas = 40,
 
     /// Mass density **\[kg/m³\]**.
     #[strum(to_string = "Dmass", serialize = "D")]
-    DMass = 40,
+    DMass = 41,
 
     /// Mass specific enthalpy **\[J/kg\]**.
     #[strum(to_string = "Hmass", serialize = "H")]
-    HMass = 41,
+    HMass = 42,
 
     /// Mass specific entropy **\[J/kg/K\]**.
     #[strum(to_string = "Smass", serialize = "S")]
-    SMass = 42,
+    SMass = 43,
 
     /// Mass specific heat at constant pressure **\[J/kg/K\]**.
     #[strum(to_string = "Cpmass", serialize = "C")]
-    CpMass = 43,
+    CpMass = 44,
 
     /// Ideal gas mass specific heat at constant pressure **\[J/kg/K\]**.
     #[strum(to_string = "Cp0mass")]
-    Cp0Mass = 44,
+    Cp0Mass = 45,
 
     /// Mass specific heat at constant volume **\[J/kg/K\]**.
     #[strum(to_string = "Cvmass", serialize = "O")]
-    CvMass = 45,
+    CvMass = 46,
 
     /// Mass specific internal energy **\[J/kg\]**.
     #[strum(to_string = "Umass", serialize = "U")]
-    UMass = 46,
+    UMass = 47,
 
     /// Mass specific Gibbs energy **\[J/kg\]**.
     #[strum(to_string = "Gmass", serialize = "G")]
-    GMass = 47,
+    GMass = 48,
 
     /// Mass specific Helmholtz energy **\[J/kg\]**.
     #[strum(to_string = "Helmholtzmass")]
-    HelmholtzMass = 48,
+    HelmholtzMass = 49,
 
     /// Ideal gas mass specific enthalpy **\[J/kg\]**.
     #[strum(to_string = "Hmass_idealgas")]
-    HMassIdealGas = 49,
+    HMassIdealGas = 50,
 
     /// Ideal gas mass specific entropy **\[J/kg/K\]**.
     #[strum(to_string = "Smass_idealgas")]
-    SMassIdealGas = 50,
+    SMassIdealGas = 51,
 
     /// Ideal gas mass specific internal energy **\[J/kg\]**.
     #[strum(to_string = "Umass_idealgas")]
-    UMassIdealGas = 51,
+    UMassIdealGas = 52,
 
     /// Dynamic viscosity **\[Pa·s\]**.
     #[strum(to_string = "viscosity", serialize = "V")]
-    DynamicViscosity = 52,
+    DynamicViscosity = 53,
 
     /// Thermal conductivity **\[W/m/K\]**.
     #[strum(to_string = "conductivity", serialize = "L")]
-    Conductivity = 53,
+    Conductivity = 54,
 
     /// Surface tension **\[N/m\]**.
     #[strum(to_string = "surface_tension", serialize = "I")]
-    SurfaceTension = 54,
+    SurfaceTension = 55,
 
     /// Prandtl number **\[dimensionless\]**.
     #[strum(to_string = "Prandtl")]
-    Prandtl = 55,
+    Prandtl = 56,
 
     /// Sound speed **\[m/s\]**.
     #[strum(to_string = "speed_sound", serialize = "speed_of_sound", serialize = "A")]
-    SoundSpeed = 56,
+    SoundSpeed = 57,
 
     /// Isothermal compressibility **\[1/Pa\]**.
     #[strum(to_string = "isothermal_compressibility")]
-    IsothermalCompressibility = 57,
+    IsothermalCompressibility = 58,
 
     /// Isobaric expansion coefficient **\[1/K\]**.
     #[strum(to_string = "isobaric_expansion_coefficient")]
-    IsobaricExpansionCoefficient = 58,
+    IsobaricExpansionCoefficient = 59,
 
     /// Isentropic expansion coefficient **\[dimensionless\]**.
     #[strum(to_string = "isentropic_expansion_coefficient")]
-    IsentropicExpansionCoefficient = 59,
+    IsentropicExpansionCoefficient = 60,
 
     /// Fundamental derivative of gas dynamics **\[dimensionless\]**.
     #[strum(to_string = "fundamental_derivative_of_gas_dynamics")]
-    FundamentalDerivativeOfGasDynamics = 60,
+    FundamentalDerivativeOfGasDynamics = 61,
 
     /// Residual Helmholtz energy contribution **\[dimensionless\]**.
     #[strum(to_string = "alphar")]
-    AlphaR = 61,
+    AlphaR = 62,
 
     /// Derivative of residual Helmholtz energy contribution
     /// with [`Tau`](FluidParam::Tau) **\[dimensionless\]**.
     #[strum(to_string = "dalphar_dtau_constdelta")]
-    DAlphaRDTauConstDelta = 62,
+    DAlphaRDTauConstDelta = 63,
 
     /// Derivative of residual Helmholtz energy contribution
     /// with [`Delta`](FluidParam::Delta) **\[dimensionless\]**.
     #[strum(to_string = "dalphar_ddelta_consttau")]
-    DAlphaRDDeltaConstTau = 63,
+    DAlphaRDDeltaConstTau = 64,
 
     /// Ideal gas Helmholtz energy contribution **\[dimensionless\]**.
     #[strum(to_string = "alpha0")]
-    Alpha0 = 64,
+    Alpha0 = 65,
 
     /// Derivative of ideal gas Helmholtz energy contribution
     /// with [`Tau`](FluidParam::Tau) **\[dimensionless\]**.
     #[strum(to_string = "dalpha0_dtau_constdelta")]
-    DAlpha0DTauConstDelta = 65,
+    DAlpha0DTauConstDelta = 66,
 
     /// Derivative of ideal gas Helmholtz energy contribution
     /// with [`Delta`](FluidParam::Delta) **\[dimensionless\]**.
     #[strum(to_string = "dalpha0_ddelta_consttau")]
-    DAlpha0DDeltaConstTau = 66,
+    DAlpha0DDeltaConstTau = 67,
 
     /// Second derivative of ideal gas Helmholtz energy contribution
     /// with [`Delta`](FluidParam::Delta) **\[dimensionless\]**.
     #[strum(to_string = "d2alpha0_ddelta2_consttau")]
-    D2Alpha0DDelta2ConstTau = 67,
+    D2Alpha0DDelta2ConstTau = 68,
 
     /// Third derivative of ideal gas Helmholtz energy contribution
     /// with [`Delta`](FluidParam::Delta) **\[dimensionless\]**.
     #[strum(to_string = "d3alpha0_ddelta3_consttau")]
-    D3Alpha0DDelta3ConstTau = 68,
+    D3Alpha0DDelta3ConstTau = 69,
 
     /// Second virial coefficient **\[dimensionless\]**.
     #[strum(to_string = "Bvirial")]
-    BVirial = 69,
+    BVirial = 70,
 
     /// Third virial coefficient **\[dimensionless\]**.
     #[strum(to_string = "Cvirial")]
-    CVirial = 70,
+    CVirial = 71,
 
     /// Derivative of second virial coefficient with [`T`](FluidParam::T) **\[dimensionless\]**.
     #[strum(to_string = "dBvirial_dT")]
-    DBVirialDT = 71,
+    DBVirialDT = 72,
 
     /// Derivative of third virial coefficient with [`T`](FluidParam::T) **\[dimensionless\]**.
     #[strum(to_string = "dCvirial_dT")]
-    DCVirialDT = 72,
+    DCVirialDT = 73,
 
     /// Compressibility factor **\[dimensionless\]**.
     #[strum(to_string = "Z")]
-    Z = 73,
+    Z = 74,
 
     /// Phase identification parameter **\[dimensionless\]**.
     #[strum(to_string = "PIP")]
-    PIP = 74,
+    PIP = 75,
 
     /// Phase index **\[dimensionless\]**.
     #[strum(to_string = "Phase")]
-    Phase = 85,
+    Phase = 86,
 }
 
 impl From<FluidParam> for u8 {
@@ -455,44 +455,48 @@ pub enum FluidTrivialParam {
     /// Minimum fraction _(mole, mass or volume)_ value for incompressible mixtures
     /// **\[dimensionless, from 0 to 1\]**.
     #[strum(to_string = "fraction_min")]
-    MinFraction = 75,
+    MinFraction = 76,
 
     /// Maximum fraction _(mole, mass or volume)_ value for incompressible mixtures
     /// **\[dimensionless, from 0 to 1\]**.
     #[strum(to_string = "fraction_max")]
-    MaxFraction = 76,
+    MaxFraction = 77,
 
     /// Freezing temperature for incompressible mixtures **\[K\]**.
     #[strum(to_string = "T_freeze")]
-    TFreeze = 77,
+    TFreeze = 78,
 
     /// 20-year global warming potential **\[dimensionless\]**.
     #[strum(to_string = "GWP20")]
-    GWP20 = 78,
+    GWP20 = 79,
 
     /// 100-year global warming potential **\[dimensionless\]**.
     #[strum(to_string = "GWP100")]
-    GWP100 = 79,
+    GWP100 = 80,
 
     /// 500-year global warming potential **\[dimensionless\]**.
     #[strum(to_string = "GWP500")]
-    GWP500 = 80,
+    GWP500 = 81,
 
     /// Flammability hazard index **\[dimensionless\]**.
     #[strum(to_string = "FH")]
-    FH = 81,
+    FH = 82,
 
     /// Health hazard index **\[dimensionless\]**.
     #[strum(to_string = "HH")]
-    HH = 82,
+    HH = 83,
 
     /// Physical hazard index **\[dimensionless\]**.
     #[strum(to_string = "PH")]
-    PH = 83,
+    PH = 84,
 
     /// Ozone depletion potential **\[dimensionless\]**.
     #[strum(to_string = "ODP")]
-    ODP = 84,
+    ODP = 85,
+
+    /// Enthalpy of formation **\[J/mol\]** (CoolProp 8.1).
+    #[strum(to_string = "HFORMATION")]
+    HFormation = 19,
 }
 
 impl From<FluidTrivialParam> for u8 {
@@ -770,73 +774,73 @@ mod tests {
     #[case(PMax, 16)]
     #[case(PMin, 17)]
     #[case(DipoleMoment, 18)]
-    #[case(T, 19)]
-    #[case(P, 20)]
-    #[case(Q, 21)]
-    #[case(QMass, 22)]
-    #[case(Tau, 23)]
-    #[case(Delta, 24)]
-    #[case(DMolar, 25)]
-    #[case(HMolar, 26)]
-    #[case(SMolar, 27)]
-    #[case(CpMolar, 28)]
-    #[case(Cp0Molar, 29)]
-    #[case(CvMolar, 30)]
-    #[case(UMolar, 31)]
-    #[case(GMolar, 32)]
-    #[case(HelmholtzMolar, 33)]
-    #[case(HMolarResidual, 34)]
-    #[case(SMolarResidual, 35)]
-    #[case(GMolarResidual, 36)]
-    #[case(HMolarIdealGas, 37)]
-    #[case(SMolarIdealGas, 38)]
-    #[case(UMolarIdealGas, 39)]
-    #[case(DMass, 40)]
-    #[case(HMass, 41)]
-    #[case(SMass, 42)]
-    #[case(CpMass, 43)]
-    #[case(Cp0Mass, 44)]
-    #[case(CvMass, 45)]
-    #[case(UMass, 46)]
-    #[case(GMass, 47)]
-    #[case(HelmholtzMass, 48)]
-    #[case(HMassIdealGas, 49)]
-    #[case(SMassIdealGas, 50)]
-    #[case(UMassIdealGas, 51)]
-    #[case(DynamicViscosity, 52)]
-    #[case(Conductivity, 53)]
-    #[case(SurfaceTension, 54)]
-    #[case(Prandtl, 55)]
-    #[case(SoundSpeed, 56)]
-    #[case(IsothermalCompressibility, 57)]
-    #[case(IsobaricExpansionCoefficient, 58)]
-    #[case(IsentropicExpansionCoefficient, 59)]
-    #[case(FundamentalDerivativeOfGasDynamics, 60)]
-    #[case(AlphaR, 61)]
-    #[case(DAlphaRDTauConstDelta, 62)]
-    #[case(DAlphaRDDeltaConstTau, 63)]
-    #[case(Alpha0, 64)]
-    #[case(DAlpha0DTauConstDelta, 65)]
-    #[case(DAlpha0DDeltaConstTau, 66)]
-    #[case(D2Alpha0DDelta2ConstTau, 67)]
-    #[case(D3Alpha0DDelta3ConstTau, 68)]
-    #[case(BVirial, 69)]
-    #[case(CVirial, 70)]
-    #[case(DBVirialDT, 71)]
-    #[case(DCVirialDT, 72)]
-    #[case(Z, 73)]
-    #[case(PIP, 74)]
-    #[case(MinFraction, 75)]
-    #[case(MaxFraction, 76)]
-    #[case(TFreeze, 77)]
-    #[case(GWP20, 78)]
-    #[case(GWP100, 79)]
-    #[case(GWP500, 80)]
-    #[case(FH, 81)]
-    #[case(HH, 82)]
-    #[case(PH, 83)]
-    #[case(ODP, 84)]
-    #[case(Phase, 85)]
+    #[case(T, 20)]
+    #[case(P, 21)]
+    #[case(Q, 22)]
+    #[case(QMass, 23)]
+    #[case(Tau, 24)]
+    #[case(Delta, 25)]
+    #[case(DMolar, 26)]
+    #[case(HMolar, 27)]
+    #[case(SMolar, 28)]
+    #[case(CpMolar, 29)]
+    #[case(Cp0Molar, 30)]
+    #[case(CvMolar, 31)]
+    #[case(UMolar, 32)]
+    #[case(GMolar, 33)]
+    #[case(HelmholtzMolar, 34)]
+    #[case(HMolarResidual, 35)]
+    #[case(SMolarResidual, 36)]
+    #[case(GMolarResidual, 37)]
+    #[case(HMolarIdealGas, 38)]
+    #[case(SMolarIdealGas, 39)]
+    #[case(UMolarIdealGas, 40)]
+    #[case(DMass, 41)]
+    #[case(HMass, 42)]
+    #[case(SMass, 43)]
+    #[case(CpMass, 44)]
+    #[case(Cp0Mass, 45)]
+    #[case(CvMass, 46)]
+    #[case(UMass, 47)]
+    #[case(GMass, 48)]
+    #[case(HelmholtzMass, 49)]
+    #[case(HMassIdealGas, 50)]
+    #[case(SMassIdealGas, 51)]
+    #[case(UMassIdealGas, 52)]
+    #[case(DynamicViscosity, 53)]
+    #[case(Conductivity, 54)]
+    #[case(SurfaceTension, 55)]
+    #[case(Prandtl, 56)]
+    #[case(SoundSpeed, 57)]
+    #[case(IsothermalCompressibility, 58)]
+    #[case(IsobaricExpansionCoefficient, 59)]
+    #[case(IsentropicExpansionCoefficient, 60)]
+    #[case(FundamentalDerivativeOfGasDynamics, 61)]
+    #[case(AlphaR, 62)]
+    #[case(DAlphaRDTauConstDelta, 63)]
+    #[case(DAlphaRDDeltaConstTau, 64)]
+    #[case(Alpha0, 65)]
+    #[case(DAlpha0DTauConstDelta, 66)]
+    #[case(DAlpha0DDeltaConstTau, 67)]
+    #[case(D2Alpha0DDelta2ConstTau, 68)]
+    #[case(D3Alpha0DDelta3ConstTau, 69)]
+    #[case(BVirial, 70)]
+    #[case(CVirial, 71)]
+    #[case(DBVirialDT, 72)]
+    #[case(DCVirialDT, 73)]
+    #[case(Z, 74)]
+    #[case(PIP, 75)]
+    #[case(MinFraction, 76)]
+    #[case(MaxFraction, 77)]
+    #[case(TFreeze, 78)]
+    #[case(GWP20, 79)]
+    #[case(GWP100, 80)]
+    #[case(GWP500, 81)]
+    #[case(FH, 82)]
+    #[case(HH, 83)]
+    #[case(PH, 84)]
+    #[case(ODP, 85)]
+    #[case(Phase, 86)]
     fn into_u8(#[case] sut: impl Into<u8>, #[case] expected: u8) {
         // When
         let res = sut.into();
@@ -864,73 +868,74 @@ mod tests {
     #[case(16, PMax)]
     #[case(17, PMin)]
     #[case(18, DipoleMoment)]
-    #[case(19, T)]
-    #[case(20, P)]
-    #[case(21, Q)]
-    #[case(22, QMass)]
-    #[case(23, Tau)]
-    #[case(24, Delta)]
-    #[case(25, DMolar)]
-    #[case(26, HMolar)]
-    #[case(27, SMolar)]
-    #[case(28, CpMolar)]
-    #[case(29, Cp0Molar)]
-    #[case(30, CvMolar)]
-    #[case(31, UMolar)]
-    #[case(32, GMolar)]
-    #[case(33, HelmholtzMolar)]
-    #[case(34, HMolarResidual)]
-    #[case(35, SMolarResidual)]
-    #[case(36, GMolarResidual)]
-    #[case(37, HMolarIdealGas)]
-    #[case(38, SMolarIdealGas)]
-    #[case(39, UMolarIdealGas)]
-    #[case(40, DMass)]
-    #[case(41, HMass)]
-    #[case(42, SMass)]
-    #[case(43, CpMass)]
-    #[case(44, Cp0Mass)]
-    #[case(45, CvMass)]
-    #[case(46, UMass)]
-    #[case(47, GMass)]
-    #[case(48, HelmholtzMass)]
-    #[case(49, HMassIdealGas)]
-    #[case(50, SMassIdealGas)]
-    #[case(51, UMassIdealGas)]
-    #[case(52, DynamicViscosity)]
-    #[case(53, Conductivity)]
-    #[case(54, SurfaceTension)]
-    #[case(55, Prandtl)]
-    #[case(56, SoundSpeed)]
-    #[case(57, IsothermalCompressibility)]
-    #[case(58, IsobaricExpansionCoefficient)]
-    #[case(59, IsentropicExpansionCoefficient)]
-    #[case(60, FundamentalDerivativeOfGasDynamics)]
-    #[case(61, AlphaR)]
-    #[case(62, DAlphaRDTauConstDelta)]
-    #[case(63, DAlphaRDDeltaConstTau)]
-    #[case(64, Alpha0)]
-    #[case(65, DAlpha0DTauConstDelta)]
-    #[case(66, DAlpha0DDeltaConstTau)]
-    #[case(67, D2Alpha0DDelta2ConstTau)]
-    #[case(68, D3Alpha0DDelta3ConstTau)]
-    #[case(69, BVirial)]
-    #[case(70, CVirial)]
-    #[case(71, DBVirialDT)]
-    #[case(72, DCVirialDT)]
-    #[case(73, Z)]
-    #[case(74, PIP)]
-    #[case(75, MinFraction)]
-    #[case(76, MaxFraction)]
-    #[case(77, TFreeze)]
-    #[case(78, GWP20)]
-    #[case(79, GWP100)]
-    #[case(80, GWP500)]
-    #[case(81, FH)]
-    #[case(82, HH)]
-    #[case(83, PH)]
-    #[case(84, ODP)]
-    #[case(85, Phase)]
+    #[case(19, HFormation)]
+    #[case(20, T)]
+    #[case(21, P)]
+    #[case(22, Q)]
+    #[case(23, QMass)]
+    #[case(24, Tau)]
+    #[case(25, Delta)]
+    #[case(26, DMolar)]
+    #[case(27, HMolar)]
+    #[case(28, SMolar)]
+    #[case(29, CpMolar)]
+    #[case(30, Cp0Molar)]
+    #[case(31, CvMolar)]
+    #[case(32, UMolar)]
+    #[case(33, GMolar)]
+    #[case(34, HelmholtzMolar)]
+    #[case(35, HMolarResidual)]
+    #[case(36, SMolarResidual)]
+    #[case(37, GMolarResidual)]
+    #[case(38, HMolarIdealGas)]
+    #[case(39, SMolarIdealGas)]
+    #[case(40, UMolarIdealGas)]
+    #[case(41, DMass)]
+    #[case(42, HMass)]
+    #[case(43, SMass)]
+    #[case(44, CpMass)]
+    #[case(45, Cp0Mass)]
+    #[case(46, CvMass)]
+    #[case(47, UMass)]
+    #[case(48, GMass)]
+    #[case(49, HelmholtzMass)]
+    #[case(50, HMassIdealGas)]
+    #[case(51, SMassIdealGas)]
+    #[case(52, UMassIdealGas)]
+    #[case(53, DynamicViscosity)]
+    #[case(54, Conductivity)]
+    #[case(55, SurfaceTension)]
+    #[case(56, Prandtl)]
+    #[case(57, SoundSpeed)]
+    #[case(58, IsothermalCompressibility)]
+    #[case(59, IsobaricExpansionCoefficient)]
+    #[case(60, IsentropicExpansionCoefficient)]
+    #[case(61, FundamentalDerivativeOfGasDynamics)]
+    #[case(62, AlphaR)]
+    #[case(63, DAlphaRDTauConstDelta)]
+    #[case(64, DAlphaRDDeltaConstTau)]
+    #[case(65, Alpha0)]
+    #[case(66, DAlpha0DTauConstDelta)]
+    #[case(67, DAlpha0DDeltaConstTau)]
+    #[case(68, D2Alpha0DDelta2ConstTau)]
+    #[case(69, D3Alpha0DDelta3ConstTau)]
+    #[case(70, BVirial)]
+    #[case(71, CVirial)]
+    #[case(72, DBVirialDT)]
+    #[case(73, DCVirialDT)]
+    #[case(74, Z)]
+    #[case(75, PIP)]
+    #[case(76, MinFraction)]
+    #[case(77, MaxFraction)]
+    #[case(78, TFreeze)]
+    #[case(79, GWP20)]
+    #[case(80, GWP100)]
+    #[case(81, GWP500)]
+    #[case(82, FH)]
+    #[case(83, HH)]
+    #[case(84, PH)]
+    #[case(85, ODP)]
+    #[case(86, Phase)]
     fn try_from_valid_u8_or_f64<T>(#[case] valid: u8, #[case] expected: T)
     where
         T: TryFrom<u8, Error = strum::ParseError>

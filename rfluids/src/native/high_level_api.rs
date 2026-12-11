@@ -412,7 +412,7 @@ mod tests {
         assert_eq!(
             res,
             CoolPropError::Native(
-                "Input vapor quality [Q] must be between 0 and 1 : \
+                "Input vapor quality [Q] must be between 0 and 1, got -1 : \
                 PropsSI(\"D\",\"P\",101325,\"Q\",-1,\"Water\")"
                     .into()
             )
@@ -745,7 +745,7 @@ mod tests {
         assert_eq!(
             res,
             CoolPropError::Native(
-                "Input vapor quality [Q] must be between 0 and 1 : \
+                "Input vapor quality [Q] must be between 0 and 1, got -1 : \
                 PropsSI(\"Phase\",\"P\",101325,\"Q\",-1,\"Water\")"
                     .into()
             )

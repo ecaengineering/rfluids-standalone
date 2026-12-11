@@ -38,6 +38,8 @@ fn setup_dylib(src_dir: &Path, target_dir: &Path) {
     let file_name = format!("{}{}{}", LIB_PREFIX, LIB_NAME, LIB_EXTENSION);
     let src_path = src_dir.join(&file_name);
     let target_path = target_dir.join(&file_name);
+    // a new library must be copied again
+    println!("cargo:rerun-if-changed={}", src_path.display());
     fs::copy(&src_path, &target_path).expect("CoolProp library should be copied to `OUT_DIR`");
     println!("cargo:rustc-link-search=native={}", target_dir.to_str().unwrap());
     println!("cargo:rustc-link-arg=-Wl,-rpath,{}", target_dir.to_str().unwrap());
@@ -51,6 +53,8 @@ fn setup_static_lib(src_dir: &Path) {
 
     assert!(lib_path.exists(), "expected static CoolProp library at {}", lib_path.display());
 
+    // a new library must rebuild this crate
+    println!("cargo:rerun-if-changed={}", lib_path.display());
     println!("cargo:rustc-link-search=native={}", static_dir.to_str().unwrap());
     println!("cargo:rustc-link-lib=static:-bundle={}", LIB_NAME);
     println!("cargo:rustc-link-lib=c++");

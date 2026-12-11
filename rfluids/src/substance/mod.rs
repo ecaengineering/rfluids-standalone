@@ -864,16 +864,16 @@ mod tests {
     }
 
     #[rstest]
-    #[case(Pure::Water, Some("http://www.chemspider.com/ImagesHandler.ashx?id=937"))]
-    #[case(IncompPure::Water, Some("http://www.chemspider.com/ImagesHandler.ashx?id=937"))]
-    #[case(Pure::R32, Some("http://www.chemspider.com/ImagesHandler.ashx?id=6105"))]
+    #[case(Pure::Water, None)]
+    #[case(IncompPure::Water, None)]
+    #[case(Pure::R32, None)]
     // CoolProp reflects the first component only
-    #[case(PredefinedMix::R444A, Some("http://www.chemspider.com/ImagesHandler.ashx?id=6105"))]
+    #[case(PredefinedMix::R444A, None)]
     #[case(BinaryMixKind::MPG.with_fraction(0.4).unwrap(), None)]
     #[case(
         CustomMix::mole_based([(Pure::Ethanol, 0.2), (Pure::Water, 0.8)]).unwrap(),
         // CoolProp reflects the first component only
-        Some("http://www.chemspider.com/ImagesHandler.ashx?id=937")
+        None
     )]
     fn two_d_png_url(#[case] sut: impl Into<Substance>, #[case] expected: Option<&str>) {
         // Given
@@ -1004,9 +1004,9 @@ mod tests {
     #[rstest]
     #[case(Pure::Water, Some("Huber-JPCRD-2009"))] // cspell: disable-line
     #[case(IncompPure::Water, Some("Huber-JPCRD-2009"))] // cspell: disable-line
-    #[case(Pure::R32, Some("Bell-PURDUE-2016-ETA"))]
+    #[case(Pure::R32, Some("Velliadou-IJT-2022-R32"))]
     // CoolProp reflects the first component only
-    #[case(PredefinedMix::R444A, Some("Bell-PURDUE-2016-ETA"))]
+    #[case(PredefinedMix::R444A, Some("Velliadou-IJT-2022-R32"))]
     #[case(BinaryMixKind::MPG.with_fraction(0.4).unwrap(), None)]
     #[case(
         CustomMix::mole_based([(Pure::Ethanol, 0.2), (Pure::Water, 0.8)]).unwrap(),

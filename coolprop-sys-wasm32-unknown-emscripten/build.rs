@@ -28,6 +28,7 @@ fn main() {
         } else {
             let dylib_file_name = format!("{}{}{}", LIB_PREFIX, LIB_NAME, LIB_EXTENSION);
             let lib_path = PathBuf::from("lib").join(&dylib_file_name).canonicalize().expect("bundled dylib should exist");
+            println!("cargo:rerun-if-changed={}", lib_path.display());
             
             let out_dir = PathBuf::from(env::var("OUT_DIR").unwrap());
             let target_lib = out_dir.join(&dylib_file_name);
@@ -53,6 +54,8 @@ fn setup_static_lib(src_dir: &Path) {
         lib_path.display()
     );
 
+    // a new library must rebuild this crate, which bundles it
+    println!("cargo:rerun-if-changed={}", lib_path.display());
     println!("cargo:rustc-link-search=native={}", static_dir.to_str().unwrap());
     println!("cargo:rustc-link-lib=static={}", LIB_NAME);
 }

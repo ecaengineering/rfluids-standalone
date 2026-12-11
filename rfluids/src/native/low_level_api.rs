@@ -1351,7 +1351,9 @@ mod tests {
         // Then
         assert_eq!(
             res,
-            CoolPropError::Native("Error: Input vapor quality [Q] must be between 0 and 1".into())
+            CoolPropError::Native(
+                "Error: Input vapor quality [Q] must be between 0 and 1, got -1".into()
+            )
         );
     }
 
@@ -1395,7 +1397,7 @@ mod tests {
         let res = sut.keyed_output(FluidParam::DMass).unwrap_err();
 
         // Then
-        assert_eq!(res, CoolPropError::NonFiniteKeyedOutput { key: 40 });
+        assert_eq!(res, CoolPropError::NonFiniteKeyedOutput { key: 41 });
     }
 
     #[test]

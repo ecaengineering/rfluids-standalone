@@ -4,7 +4,7 @@ use coolprop_sys::{COOLPROP, ExclusiveAccess, bindings};
 
 use super::{
     CoolProp, Result,
-    common::{ErrorBuffer, c_string_trimmed, StringBuffer, c_string, get_error},
+    common::{ErrorBuffer, StringBuffer, c_string, c_string_trimmed, get_error},
 };
 use crate::io::ConfigValue;
 
@@ -602,7 +602,7 @@ mod tests {
     #[case(ChemSpiderId, true)]
     #[case(Smiles, true)]
     #[case(Ashrae34, true)]
-    #[case(TwoDPngUrl, true)]
+    #[case(TwoDPngUrl, false)]
     #[case(BibtexEos, true)]
     #[case(BibtexCp0, false)]
     #[case(BibtexConductivity, true)]
@@ -621,7 +621,7 @@ mod tests {
     #[case("CHEMSPIDER_ID", true)]
     #[case("SMILES", true)]
     #[case("ASHRAE34", true)]
-    #[case("2DPNG_URL", true)]
+    #[case("2DPNG_URL", false)]
     #[case("BibTeX-EOS", true)]
     #[case("BibTeX-CP0", false)]
     #[case("BibTeX-CONDUCTIVITY", true)]
